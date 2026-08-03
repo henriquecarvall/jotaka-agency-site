@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# build empacotado para upload manual
+/jotaka-site-estatico.zip
+
 # misc
 .DS_Store
 *.pem

@@ -2105,9 +2105,44 @@ footer {
   }
 
   .hero {
-    min-height: 1060px;
+    min-height: 0;
+    padding-bottom: 64px;
     padding-left: 5vw;
     padding-right: 5vw;
+  }
+
+  /* Abaixo de 840px o painel visual e a tarja saem do posicionamento
+     absoluto e passam a fluir depois do texto. Antes ficavam ancorados ao
+     rodape de um hero com min-height fixo: quando o texto crescia (titulo
+     em 3 linhas, botoes empilhados em 100% de largura), ele avancava por
+     baixo do card e sobrepunha botoes e assinatura da equipe. */
+  .hero-visual {
+    bottom: auto;
+    height: auto;
+    left: auto;
+    margin: 44px auto 0;
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+  }
+
+  /* O card tinha altura imposta pelo inset e o conteudo nao cabia: o
+     overflow:hidden cortava o rodape "FRENTES CRIATIVAS". Em flow normal
+     ele passa a ter a altura do proprio conteudo. */
+  .visual-card-main {
+    inset: auto;
+    position: relative;
+    width: 100%;
+  }
+
+  .hero-marquee {
+    bottom: auto;
+    left: auto;
+    margin-top: 42px;
+    position: relative;
+    right: auto;
   }
 
   .hero h1 {
@@ -2126,6 +2161,16 @@ footer {
 
   .section-pad {
     padding: 90px 5vw;
+  }
+
+  /* A sangria do carrossel precisa acompanhar o padding da secao, que aqui
+     passa de 6vw para 5vw. Com -6vw sobrava 1vw para fora da viewport e a
+     pagina inteira ganhava scroll horizontal. */
+  .portfolio-grid {
+    margin-left: -5vw;
+    margin-right: -5vw;
+    padding-left: 5vw;
+    padding-right: 5vw;
   }
 
   .split-heading,
@@ -2211,7 +2256,6 @@ footer {
   }
 
   .hero {
-    min-height: 980px;
     padding-top: 145px;
   }
 
@@ -2233,15 +2277,8 @@ footer {
     margin-top: 31px;
   }
 
-  .hero-visual {
-    bottom: 92px;
-    height: 350px;
-    width: 100vw;
-  }
-
   .visual-card-main {
     border-radius: 23px;
-    inset: 25px 19px 15px 34px;
     padding: 14px;
   }
 

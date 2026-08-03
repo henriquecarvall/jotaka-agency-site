@@ -183,8 +183,8 @@ const teamMembers = [
     name: "Kalleb",
     role: "Fundador & direção criativa",
     badge: "Fundador",
-    image: "/jotaka-gallery/kalleb-profile.jpeg",
-    position: "50% 32%",
+    image: "/jotaka-gallery/kalleb-profile-novo.jpg",
+    position: "50% 40%",
     description:
       "À frente da Jotaka ao lado da Julia, conecta direção, relacionamento e visão criativa para transformar cada ideia em uma entrega com identidade.",
     instagram: "https://www.instagram.com/okalleboficial/",
@@ -194,8 +194,8 @@ const teamMembers = [
     name: "Julia",
     role: "Fundadora & direção criativa",
     badge: "Fundadora",
-    image: "/jotaka-gallery/julia-profile.jpg",
-    position: "50% 36%",
+    image: "/jotaka-gallery/julia-profile-novo.jpg",
+    position: "50% 40%",
     description:
       "Conduz projetos com sensibilidade e atenção aos detalhes, ajudando a traduzir pessoas, marcas e momentos em narrativas que permanecem.",
     instagram: "https://www.instagram.com/jullinhaoficial/",

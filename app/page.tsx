@@ -1,53 +1,147 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type PortfolioCategory = "Todos" | "Marcas" | "Profissionais" | "Histórias" | "Eventos";
 
 const portfolioItems = [
   {
+    category: "Marcas",
+    title: "Conheça a Jotaka",
+    subtitle: "Apresentação da agência",
+    className: "case-mission",
+    number: "01",
+    href: "https://www.instagram.com/p/DDQLT8RRWrl/",
+    kind: "Fotos",
+  },
+  {
+    category: "Marcas",
+    title: "Quem somos",
+    subtitle: "Equipe, essência e serviços",
+    className: "case-editorial",
+    number: "02",
+    href: "https://www.instagram.com/p/DDQLP6KR0AW/",
+    kind: "Fotos",
+  },
+  {
+    category: "Marcas",
+    title: "Sua marca em movimento",
+    subtitle: "Conteúdo e presença digital",
+    className: "case-beauty",
+    number: "03",
+    href: "https://www.instagram.com/p/DDQKtrhRiBi/",
+    kind: "Fotos",
+  },
+  {
     category: "Histórias",
     title: "C&L",
     subtitle: "Casamento civil + chá",
     className: "case-sunset",
-    number: "01",
+    number: "04",
+    href: "https://www.instagram.com/p/DaDXYC2EfOM/",
+    kind: "Fotos",
+  },
+  {
+    category: "Histórias",
+    title: "G&I",
+    subtitle: "Casamento civil documental",
+    className: "case-sunset",
+    number: "05",
+    href: "https://www.instagram.com/p/DZLGLU9kU_x/",
+    kind: "Fotos",
   },
   {
     category: "Profissionais",
     title: "Instituto Venere",
     subtitle: "Imagem e reposicionamento",
     className: "case-editorial",
-    number: "02",
-  },
-  {
-    category: "Eventos",
-    title: "Banda Yang",
-    subtitle: "10 dias de cobertura",
-    className: "case-stage",
-    number: "03",
-  },
-  {
-    category: "Marcas",
-    title: "Marcas de beleza",
-    subtitle: "Bastidores para redes sociais",
-    className: "case-beauty",
-    number: "04",
+    number: "06",
+    href: "https://www.instagram.com/p/Dage-OyEUae/",
+    kind: "Fotos",
   },
   {
     category: "Histórias",
     title: "Ewerton & Ana Julia",
     subtitle: "Uma história contada em imagens",
     className: "case-garden",
-    number: "05",
+    number: "07",
+    href: "https://www.instagram.com/p/DaP72chkW0-/",
+    kind: "Fotos",
   },
   {
-    category: "Eventos",
-    title: "Projeto IDE",
-    subtitle: "Criativo, copy e audiovisual",
+    category: "Histórias",
+    title: "Save the Date",
+    subtitle: "Produção mobile para casais",
+    className: "case-garden",
+    number: "08",
+    href: "https://www.instagram.com/reel/DaQQNxGR1-g/",
+    kind: "Reel",
+  },
+  {
+    category: "Marcas",
+    title: "Marcas de beleza",
+    subtitle: "Bastidores para redes sociais",
+    className: "case-beauty",
+    number: "09",
+    href: "https://www.instagram.com/reel/DExQDLHxciE/",
+    kind: "Reel",
+  },
+  {
+    category: "Marcas",
+    title: "Agência completa",
+    subtitle: "Estratégia, criação e audiovisual",
     className: "case-mission",
-    number: "06",
+    number: "10",
+    href: "https://www.instagram.com/reel/DZPtF_2xMzW/",
+    kind: "Reel",
   },
 ];
+
+const featuredStories = [
+  {
+    eyebrow: "Ensaio profissional",
+    title: "Entre a força e a delicadeza",
+    description:
+      "Uma narrativa visual no universo veterinário, com luz quente, personalidade e conexão real.",
+    className: "story-country",
+    images: Array.from({ length: 6 }, (_, index) => `/jotaka-gallery/country-${index + 1}.jpg`),
+  },
+  {
+    eyebrow: "Casamento",
+    title: "Histórias escritas por Deus",
+    description:
+      "Retratos íntimos e espontâneos que guardam a emoção do começo de uma nova família.",
+    className: "story-wedding",
+    images: Array.from({ length: 5 }, (_, index) => `/jotaka-gallery/wedding-${index + 1}.jpg`),
+  },
+  {
+    eyebrow: "Gestação",
+    title: "Samuel, o filho da promessa",
+    description:
+      "Um ensaio leve e afetivo sobre espera, cumplicidade e a beleza de uma nova fase.",
+    className: "story-maternity",
+    images: Array.from({ length: 5 }, (_, index) => `/jotaka-gallery/maternity-${index + 1}.jpg`),
+  },
+  {
+    eyebrow: "Kalleb & Julia",
+    title: "Amor, fé e parceria",
+    description:
+      "Um ensaio ao ar livre sobre a história dos dois criadores que transformam momentos em memória.",
+    className: "story-couple",
+    images: Array.from({ length: 11 }, (_, index) => `/jotaka-gallery/couple-${index + 1}.jpg`),
+  },
+  {
+    eyebrow: "Posicionamento profissional",
+    title: "Imagem também comunica",
+    description:
+      "Retratos e bastidores pensados para traduzir autoridade, personalidade e presença de marca.",
+    className: "story-professional",
+    images: Array.from({ length: 5 }, (_, index) => `/jotaka-gallery/professional-${index + 1}.jpg`),
+  },
+];
+
+const whatsappUrl =
+  "https://wa.me/556298589463?text=Ol%C3%A1%21%20Conheci%20o%20trabalho%20da%20Jotaka%20pelo%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento.";
 
 const services = [
   {
@@ -55,7 +149,7 @@ const services = [
     eyebrow: "Presença digital",
     title: "Marcas que precisam aparecer com intenção.",
     copy: "Planejamento, gestão e produção trabalhando juntos para transformar um perfil parado em uma presença coerente e ativa.",
-    items: ["Gerenciamento de redes", "Social media", "Planejamento de conteúdo", "Design", "Campanhas", "Tráfego pago"],
+    items: ["Gerenciamento completo de perfil", "Storymaker", "Planejamento de conteúdo", "Criação de sites", "Design", "Tráfego pago"],
     tone: "blue",
   },
   {
@@ -84,6 +178,49 @@ const services = [
   },
 ];
 
+const teamMembers = [
+  {
+    name: "Kalleb",
+    role: "Fundador & direção criativa",
+    badge: "Fundador",
+    image: "/jotaka-gallery/kalleb-profile.jpeg",
+    position: "50% 32%",
+    description:
+      "À frente da Jotaka ao lado da Julia, conecta direção, relacionamento e visão criativa para transformar cada ideia em uma entrega com identidade.",
+    instagram: "https://www.instagram.com/okalleboficial/",
+    handle: "@okalleboficial",
+  },
+  {
+    name: "Julia",
+    role: "Fundadora & direção criativa",
+    badge: "Fundadora",
+    image: "/jotaka-gallery/julia-profile.jpg",
+    position: "50% 36%",
+    description:
+      "Conduz projetos com sensibilidade e atenção aos detalhes, ajudando a traduzir pessoas, marcas e momentos em narrativas que permanecem.",
+    instagram: "https://www.instagram.com/jullinhaoficial/",
+    handle: "@jullinhaoficial",
+  },
+  {
+    name: "Gabriel Henrique",
+    role: "Videomaker, fotógrafo & editor",
+    badge: "Audiovisual",
+    image: "/jotaka-gallery/gabriel-henrique.jpeg",
+    position: "50% 42%",
+    description:
+      "Atua em casamentos, eventos, campanhas e produções institucionais, acompanhando cada projeto do planejamento da captação à edição final.",
+  },
+  {
+    name: "Fotógrafo da equipe",
+    role: "Fotografia & identidade visual",
+    badge: "Fotografia",
+    image: "/jotaka-gallery/team-photographer.jpeg",
+    position: "50% 46%",
+    description:
+      "Especialista em narrativas visuais de tons quentes e terrosos, com trabalhos em casamentos, moda, eventos e ensaios no Brasil, Chile e Argentina.",
+  },
+];
+
 const faqs = [
   {
     question: "A Jotaka atende marcas e eventos?",
@@ -103,7 +240,7 @@ const faqs = [
   {
     question: "Como pedir um orçamento?",
     answer:
-      "Escolha a jornada que mais combina com seu projeto e fale com a Jotaka pelo Instagram. Informe o tipo de serviço, cidade, data ou prazo e o principal objetivo para tornar a conversa mais rápida.",
+      "Escolha a jornada que mais combina com seu projeto e fale com a Jotaka pelo WhatsApp. Informe o tipo de serviço, cidade, data ou prazo e o principal objetivo para tornar a conversa mais rápida.",
   },
   {
     question: "Pacotes, prazos e valores são fixos?",
@@ -115,11 +252,19 @@ const faqs = [
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<PortfolioCategory>("Todos");
   const [menuOpen, setMenuOpen] = useState(false);
+  const portfolioRef = useRef<HTMLDivElement>(null);
 
   const filteredPortfolio =
     activeCategory === "Todos"
       ? portfolioItems
       : portfolioItems.filter((item) => item.category === activeCategory);
+
+  const movePortfolio = (direction: number) => {
+    portfolioRef.current?.scrollBy({
+      left: direction * Math.min(window.innerWidth * 0.84, 430),
+      behavior: "smooth",
+    });
+  };
 
   return (
     <main>
@@ -135,8 +280,10 @@ export default function Home() {
         <nav className={menuOpen ? "nav-links nav-open" : "nav-links"} aria-label="Navegação principal">
           <a href="#jornadas" onClick={() => setMenuOpen(false)}>Jornadas</a>
           <a href="#servicos" onClick={() => setMenuOpen(false)}>Serviços</a>
+          <a href="#ensaios" onClick={() => setMenuOpen(false)}>Ensaios</a>
           <a href="#portfolio" onClick={() => setMenuOpen(false)}>Portfólio</a>
           <a href="#sobre" onClick={() => setMenuOpen(false)}>Sobre</a>
+          <a href="#equipe" onClick={() => setMenuOpen(false)}>Equipe</a>
         </nav>
 
         <a className="header-cta" href="#contato">
@@ -342,47 +489,113 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="portfolio section-pad" id="portfolio">
-        <div className="portfolio-intro">
-          <p className="eyebrow light"><span className="eyebrow-dot" />Trabalhos observados</p>
-          <h2>Portfólio que fala<br />antes da <em>promessa.</em></h2>
+      <section className="featured-stories section-pad" id="ensaios">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-dot" />Histórias em destaque</p>
+            <h2>Trabalhos reais.<br />Imagens que <em>ficam.</em></h2>
+          </div>
           <p>
-            Negócios, profissionais, casais e eventos. Contextos diferentes
-            conectados pela mesma atenção à imagem e à história.
+            Uma seleção de ensaios fotografados pela Jotaka. No celular,
+            deslize cada história para ver as próximas imagens.
           </p>
         </div>
 
-        <div className="filter-bar" role="group" aria-label="Filtrar portfólio">
-          {(["Todos", "Marcas", "Profissionais", "Histórias", "Eventos"] as PortfolioCategory[]).map((category) => (
-            <button
-              type="button"
-              key={category}
-              className={activeCategory === category ? "filter-active" : ""}
-              onClick={() => setActiveCategory(category)}
-            >
-              {category}
-            </button>
+        <div className="featured-story-list">
+          {featuredStories.map((story, storyIndex) => (
+            <article className={`featured-story ${story.className}`} key={story.title}>
+              <div className="featured-story-copy">
+                <span>{String(storyIndex + 1).padStart(2, "0")}</span>
+                <p>{story.eyebrow}</p>
+                <h3>{story.title}</h3>
+                <small>{story.description}</small>
+              </div>
+              <div className="featured-story-rail" aria-label={`Galeria: ${story.title}`}>
+                {story.images.map((image, imageIndex) => (
+                  <figure key={image}>
+                    <img
+                      src={image}
+                      alt={`${story.title} — fotografia ${imageIndex + 1}`}
+                      loading="lazy"
+                    />
+                    <figcaption>{String(imageIndex + 1).padStart(2, "0")} / {String(story.images.length).padStart(2, "0")}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </article>
           ))}
         </div>
 
-        <div className="portfolio-grid">
+      </section>
+
+      <section className="portfolio section-pad" id="portfolio">
+        <div className="portfolio-intro">
+          <p className="eyebrow light"><span className="eyebrow-dot" />Trabalhos publicados</p>
+          <h2>Portfólio que fala<br />antes da <em>promessa.</em></h2>
+          <p>
+            Fotos, carrosséis e Reels publicados pelo perfil oficial da Jotaka.
+          </p>
+        </div>
+
+        <div className="portfolio-tools">
+          <div className="filter-bar" role="group" aria-label="Filtrar portfólio">
+            {(["Todos", "Marcas", "Profissionais", "Histórias", "Eventos"] as PortfolioCategory[]).map((category) => (
+              <button
+                type="button"
+                key={category}
+                className={activeCategory === category ? "filter-active" : ""}
+                onClick={() => {
+                  setActiveCategory(category);
+                  portfolioRef.current?.scrollTo({ left: 0, behavior: "smooth" });
+                }}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          <div className="carousel-buttons" aria-label="Navegar pelo portfólio">
+            <button type="button" onClick={() => movePortfolio(-1)} aria-label="Trabalho anterior">←</button>
+            <button type="button" onClick={() => movePortfolio(1)} aria-label="Próximo trabalho">→</button>
+          </div>
+        </div>
+
+        <div className="portfolio-grid" ref={portfolioRef}>
           {filteredPortfolio.map((item) => (
-            <article className={`portfolio-card ${item.className}`} key={item.title}>
-              <div className="case-no">{item.number}</div>
-              <div className="case-orb" aria-hidden="true" />
-              <div className="case-lines" aria-hidden="true"><i /><i /><i /></div>
+            <article className={`portfolio-card ${item.className}`} key={item.href}>
+              <iframe
+                className="case-embed"
+                src={`${item.href}embed/`}
+                title={`Publicação da Jotaka: ${item.title}`}
+                loading="lazy"
+                allowFullScreen
+              />
+              <div className="case-topline">
+                <div className="case-no">{item.number}</div>
+                <span className={`case-type ${item.kind === "Reel" ? "is-reel" : ""}`}>
+                  {item.kind === "Reel" ? "▶ Reel" : "▦ Fotos"}
+                </span>
+              </div>
               <div className="case-copy">
                 <p>{item.category}</p>
                 <h3>{item.title}</h3>
                 <span>{item.subtitle}</span>
               </div>
-              <span className="case-arrow">↗</span>
+              <a
+                className="case-arrow"
+                href={item.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Ver ${item.title} no Instagram`}
+              >
+                ↗
+              </a>
             </article>
           ))}
         </div>
 
         <p className="portfolio-note">
-          Seleção baseada nos trabalhos públicos encontrados no perfil da Jotaka.
+          10 publicações do perfil oficial da Jotaka.
+          Toque em um trabalho para abrir o conteúdo original.
         </p>
       </section>
 
@@ -447,34 +660,91 @@ export default function Home() {
       </section>
 
       <section className="about section-pad" id="sobre">
-        <div className="about-visual" aria-label="Representação editorial da equipe Jotaka">
-          <div className="about-frame frame-one">
-            <span>ROSTOS<br />POR TRÁS<br />DA IDEIA</span>
-          </div>
-          <div className="about-frame frame-two"><span>JK</span></div>
+        <div className="about-visual" aria-label="Kalleb e Julia, fundadores da Jotaka">
+          <img
+            className="about-media"
+            src="/jotaka-gallery/founders-kalleb-julia.jpg"
+            alt="Kalleb e Julia, fundadores da Jotaka"
+            loading="lazy"
+          />
+          <div className="about-media-shade" />
+          <p className="about-media-title">Kalleb & Julia</p>
           <div className="about-label">GOIÂNIA · GOIÁS</div>
         </div>
         <div className="about-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" />Sobre a Jotaka</p>
-          <h2>Uma agência<br />com <em>olhar humano.</em></h2>
+          <p className="eyebrow"><span className="eyebrow-dot" />Quem está por trás</p>
+          <h2>Você conhece o trabalho.<br /><em>Agora conheça quem faz.</em></h2>
           <p className="about-lead">
-            A Jotaka se apresenta como uma equipe formada por fotógrafos,
-            videomakers, editores e social media. Uma combinação criada para
-            aproximar estratégia e sensibilidade.
+            Kalleb e Julia são os fundadores da Jotaka e os profissionais que
+            acompanham de perto cada projeto.
           </p>
           <p>
-            A comunicação pública mostra uma marca jovem, próxima, afetiva e
-            colaborativa — com trabalhos para negócios, profissionais, casais,
-            bandas e projetos.
+            A parceria dos dois atravessa a vida e o trabalho. Além de conduzirem
+            a agência juntos, o casamento civil do casal também aparece entre as
+            histórias registradas pela própria Jotaka. Dessa combinação entre
+            proximidade, sensibilidade e direção criativa nasce o jeito da agência
+            de cuidar de marcas, pessoas e momentos importantes.
           </p>
-          <div className="people-tags">
-            <span>@okalleboficial</span>
-            <span>@jullinhaoficial</span>
-            <span>@gabrielh.xmp · colaborador recorrente</span>
+          <div className="founders-list">
+            <a href="https://www.instagram.com/okalleboficial/" target="_blank" rel="noreferrer">
+              <span>K</span><div><strong>Kalleb</strong><small>@okalleboficial</small></div><i>↗</i>
+            </a>
+            <a href="https://www.instagram.com/jullinhaoficial/" target="_blank" rel="noreferrer">
+              <span>J</span><div><strong>Julia</strong><small>@jullinhaoficial</small></div><i>↗</i>
+            </a>
           </div>
           <small className="about-caveat">
-            Funções e vínculos devem ser confirmados diretamente com a equipe.
+            Fundadores e CEOs apresentados publicamente no perfil oficial da Jotaka.
           </small>
+        </div>
+      </section>
+
+      <section className="team section-pad" id="equipe">
+        <div className="section-heading split-heading">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-dot" />Equipe JK</p>
+            <h2>Quem pensa, cria<br />e registra <em>com você.</em></h2>
+          </div>
+          <p>
+            Aqui, Kalleb e Julia também aparecem como parte ativa da operação,
+            somando direção e visão criativa aos profissionais que executam cada projeto.
+          </p>
+        </div>
+
+        <div className="team-grid">
+          {teamMembers.map((member, index) => (
+            <article className="team-card" key={member.name}>
+              <div className="team-photo">
+                <img
+                  src={member.image}
+                  alt={member.name}
+                  loading="lazy"
+                  style={{ objectPosition: member.position }}
+                />
+                <span>{String(index + 1).padStart(2, "0")}</span>
+              </div>
+              <div className="team-card-copy">
+                <span className="team-role-badge">{member.badge}</span>
+                <p>{member.role}</p>
+                <h3>{member.name}</h3>
+                <small>{member.description}</small>
+                {member.instagram && (
+                  <a href={member.instagram} target="_blank" rel="noreferrer">
+                    {member.handle} <span>↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="team-services">
+          <span>Serviços JK</span>
+          <p>
+            Storymaker · gerenciamento completo de perfil · criação de sites ·
+            tráfego pago · imagens aéreas com drone · fotografia profissional ·
+            videomaker mobile e profissional · cobertura completa de eventos
+          </p>
         </div>
       </section>
 
@@ -507,16 +777,16 @@ export default function Home() {
         </h2>
         <p className="contact-copy">
           Diga se você quer fortalecer uma marca, reposicionar sua imagem
-          ou registrar uma história. A conversa começa pelo Instagram.
+          ou registrar uma história. A conversa começa pelo WhatsApp.
         </p>
         <div className="contact-actions">
           <a
             className="button button-primary"
-            href="https://www.instagram.com/jotakaagency/"
+            href={whatsappUrl}
             target="_blank"
             rel="noreferrer"
           >
-            Falar com a Jotaka <span>↗</span>
+            Chamar no WhatsApp <span>↗</span>
           </a>
           <a className="button button-ghost" href="#portfolio">
             Rever trabalhos <span>↑</span>
@@ -541,6 +811,7 @@ export default function Home() {
           <a href="#servicos">Serviços</a>
           <a href="#portfolio">Portfólio</a>
           <a href="#sobre">Sobre</a>
+          <a href="#equipe">Equipe</a>
           <a href="https://www.instagram.com/jotakaagency/" target="_blank" rel="noreferrer">Instagram ↗</a>
         </div>
         <div className="footer-bottom">
@@ -549,6 +820,19 @@ export default function Home() {
           <span>@jotakaagency</span>
         </div>
       </footer>
+
+      <a
+        className="whatsapp-float"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chamar a Jotaka no WhatsApp"
+      >
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3a12.8 12.8 0 0 0-11 19.4L3.5 28.5l6.3-1.5A12.9 12.9 0 1 0 16 3Zm0 23.4c-2 0-4-.6-5.7-1.6l-.4-.2-3.7.9.9-3.6-.2-.4a10.5 10.5 0 1 1 9.1 4.9Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.8.2-.2.3-.8 1-.9 1.2-.2.2-.4.2-.7.1-1.9-.9-3.2-1.7-4.5-3.9-.3-.6.3-.6.9-1.7.1-.2.1-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.8-.5h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 3s1.3 3.5 1.5 3.7c.2.2 2.6 4 6.4 5.6.9.4 1.6.6 2.1.8.9.3 1.7.2 2.4.1.7-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4Z" />
+        </svg>
+        <span>Orçamento</span>
+      </a>
     </main>
   );
 }

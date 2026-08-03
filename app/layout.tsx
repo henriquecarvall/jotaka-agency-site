@@ -16,9 +16,6 @@ export const metadata: Metadata = {
   title: "Jotaka Agency | Estratégia, conteúdo e audiovisual",
   description:
     "Estratégia, conteúdo, fotografia e audiovisual para marcas, profissionais, casamentos e eventos em Goiás.",
-  other: {
-    "codex-preview": "development",
-  },
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

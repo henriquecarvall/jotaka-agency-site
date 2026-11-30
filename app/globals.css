@@ -2615,3 +2615,236 @@ footer {
     50% { transform: rotate(-3deg) translateY(7px); }
   }
 }
+/* ===== Tema de Natal ===== */
+:root {
+  --navy: #123d2c;
+  --navy-soft: #1a5038;
+  --orange: #c8202f;
+  --orange-bright: #e23a3f;
+  --cream: #f3dfb0;
+  --paper: #fdf7ee;
+  --blue: #e3b65a;
+  --lime: #f1d27a;
+  --line: rgba(18, 61, 44, 0.16);
+}
+
+.xmas .site-header { background: rgba(18, 61, 44, 0.9); }
+.xmas .button-primary { color: white; }
+.xmas .manifesto { background: #8f1824; color: #fdf7ee; }
+.xmas .manifesto em { color: #f1d27a; }
+.xmas .hero { background: radial-gradient(circle at 80% 10%, #1f5a40, transparent 45%), var(--navy); }
+
+/* neve na página toda */
+.xmas-snow {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 60;
+}
+
+.xmas-snow i {
+  animation: xmas-fall linear infinite;
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  opacity: .8;
+  position: absolute;
+  text-shadow: 0 0 4px rgba(120, 140, 160, .5);
+  top: -20px;
+}
+
+.xmas-snow i:nth-child(3n) { font-size: 18px; }
+.xmas-snow i:nth-child(6n) { font-size: 24px; opacity: .9; }
+.xmas-snow i:nth-child(9n) { font-size: 30px; opacity: .75; }
+.xmas-snow i:nth-child(5n) { opacity: .5; }
+
+@keyframes xmas-fall {
+  to { transform: translate3d(40px, 110vh, 0) rotate(240deg); }
+}
+
+/* luzinhas e bolas no topo */
+.xmas-lights {
+  height: 46px;
+  left: 0;
+  position: absolute;
+  top: 84px;
+  width: 100%;
+  z-index: 2;
+}
+
+.xmas-bulb { animation: xmas-blink 1.6s ease-in-out infinite alternate; }
+
+@keyframes xmas-blink {
+  from { opacity: 1; }
+  to { opacity: .45; }
+}
+
+.xmas-ornaments {
+  height: 220px;
+  position: absolute;
+  right: 6vw;
+  top: 120px;
+  width: 260px;
+  z-index: 1;
+}
+
+.xmas-swing { animation: xmas-swing 3.4s ease-in-out infinite alternate; }
+
+@keyframes xmas-swing {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+/* seção de Natal */
+.natal {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(227, 182, 90, .18), transparent 30%),
+    radial-gradient(circle at 85% 80%, rgba(200, 32, 47, .25), transparent 35%),
+    #8f1824;
+  overflow: hidden;
+  padding: 90px 16px;
+  position: relative;
+}
+
+.natal::before {
+  background-image: radial-gradient(rgba(255, 255, 255, .14) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.natal-scene {
+  bottom: 0;
+  position: absolute;
+}
+
+.natal-scene-left { left: 4vw; }
+.natal-scene-right { display: flex; gap: 6px; right: 4vw; }
+
+.xmas-tree { display: block; height: 300px; width: 250px; }
+.xmas-star { animation: xmas-blink 1.2s ease-in-out infinite alternate; }
+.xmas-gift { height: 90px; width: 90px; }
+.xmas-gift:nth-child(2) { height: 120px; width: 120px; }
+.xmas-gift:nth-child(3) { height: 70px; width: 70px; }
+
+.natal-card {
+  background: #fdf7ee;
+  border: 2px dashed rgba(200, 32, 47, .35);
+  border-radius: 32px;
+  box-shadow: 0 0 0 10px #fdf7ee, 0 30px 70px rgba(40, 0, 0, .35);
+  margin: 0 auto;
+  max-width: 620px;
+  padding: 56px 34px 48px;
+  position: relative;
+  text-align: center;
+  z-index: 1;
+}
+
+.xmas-holly { height: 64px; position: absolute; width: 96px; }
+.natal-holly-a { left: -26px; top: -30px; transform: rotate(-20deg); }
+.natal-holly-b { bottom: -28px; right: -26px; transform: rotate(160deg); }
+.contact-holly { left: 5vw; top: 60px; transform: rotate(-15deg); z-index: 2; }
+
+.natal-eyebrow {
+  color: #c8202f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .26em;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+}
+
+.natal h2 {
+  color: #123d2c;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 400;
+  letter-spacing: -.04em;
+  line-height: 1;
+  margin: 0 0 18px;
+}
+
+.natal h2 em { color: #c8202f; }
+
+.natal-text {
+  color: #4a5a50;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 auto 28px;
+  max-width: 440px;
+}
+
+.natal-cta {
+  background: #c8202f;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(200, 32, 47, .3);
+  color: white;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  padding: 16px 28px;
+  text-decoration: none;
+  transition: transform 200ms ease, background 200ms ease;
+}
+
+.natal-cta:hover { background: #a3161f; transform: translateY(-2px); }
+
+@media (max-width: 840px) {
+  .xmas-ornaments { display: none; }
+  .natal { padding-bottom: 200px; }
+  .xmas-tree { height: 190px; width: 160px; }
+  .xmas-gift { height: 60px; width: 60px; }
+  .xmas-gift:nth-child(2) { height: 80px; width: 80px; }
+  .xmas-gift:nth-child(3) { height: 50px; width: 50px; }
+  .xmas-holly { height: 48px; width: 72px; }
+  .natal-holly-a { left: -12px; }
+  .natal-holly-b { right: -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow { display: none; }
+  .xmas-bulb, .xmas-swing, .xmas-star { animation: none; }
+}
+.xmas-snow i:nth-child(1){left:37%;animation-duration:12s;animation-delay:-7s}
+.xmas-snow i:nth-child(2){left:74%;animation-duration:15s;animation-delay:-14s}
+.xmas-snow i:nth-child(3){left:11%;animation-duration:18s;animation-delay:-6s}
+.xmas-snow i:nth-child(4){left:48%;animation-duration:11s;animation-delay:-13s}
+.xmas-snow i:nth-child(5){left:85%;animation-duration:14s;animation-delay:-5s}
+.xmas-snow i:nth-child(6){left:22%;animation-duration:17s;animation-delay:-12s}
+.xmas-snow i:nth-child(7){left:59%;animation-duration:10s;animation-delay:-4s}
+.xmas-snow i:nth-child(8){left:96%;animation-duration:13s;animation-delay:-11s}
+.xmas-snow i:nth-child(9){left:33%;animation-duration:16s;animation-delay:-3s}
+.xmas-snow i:nth-child(10){left:70%;animation-duration:9s;animation-delay:-10s}
+.xmas-snow i:nth-child(11){left:7%;animation-duration:12s;animation-delay:-2s}
+.xmas-snow i:nth-child(12){left:44%;animation-duration:15s;animation-delay:-9s}
+.xmas-snow i:nth-child(13){left:81%;animation-duration:18s;animation-delay:-1s}
+.xmas-snow i:nth-child(14){left:18%;animation-duration:11s;animation-delay:-8s}
+.xmas-snow i:nth-child(15){left:55%;animation-duration:14s;animation-delay:-0s}
+.xmas-snow i:nth-child(16){left:92%;animation-duration:17s;animation-delay:-7s}
+.xmas-snow i:nth-child(17){left:29%;animation-duration:10s;animation-delay:-14s}
+.xmas-snow i:nth-child(18){left:66%;animation-duration:13s;animation-delay:-6s}
+.xmas-snow i:nth-child(19){left:3%;animation-duration:16s;animation-delay:-13s}
+.xmas-snow i:nth-child(20){left:40%;animation-duration:9s;animation-delay:-5s}
+.xmas-snow i:nth-child(21){left:77%;animation-duration:12s;animation-delay:-12s}
+.xmas-snow i:nth-child(22){left:14%;animation-duration:15s;animation-delay:-4s}
+.xmas-snow i:nth-child(23){left:51%;animation-duration:18s;animation-delay:-11s}
+.xmas-snow i:nth-child(24){left:88%;animation-duration:11s;animation-delay:-3s}
+.xmas-snow i:nth-child(25){left:25%;animation-duration:14s;animation-delay:-10s}
+.xmas-snow i:nth-child(26){left:62%;animation-duration:17s;animation-delay:-2s}
+.xmas-snow i:nth-child(27){left:99%;animation-duration:10s;animation-delay:-9s}
+.xmas-snow i:nth-child(28){left:36%;animation-duration:13s;animation-delay:-1s}
+.xmas-snow i:nth-child(29){left:73%;animation-duration:16s;animation-delay:-8s}
+.xmas-snow i:nth-child(30){left:10%;animation-duration:9s;animation-delay:-0s}
+.xmas-snow i:nth-child(31){left:47%;animation-duration:12s;animation-delay:-7s}
+.xmas-snow i:nth-child(32){left:84%;animation-duration:15s;animation-delay:-14s}
+.xmas-snow i:nth-child(33){left:21%;animation-duration:18s;animation-delay:-6s}
+.xmas-snow i:nth-child(34){left:58%;animation-duration:11s;animation-delay:-13s}
+.xmas-snow i:nth-child(35){left:95%;animation-duration:14s;animation-delay:-5s}
+.xmas-snow i:nth-child(36){left:32%;animation-duration:17s;animation-delay:-12s}
+.xmas-snow i:nth-child(37){left:69%;animation-duration:10s;animation-delay:-4s}
+.xmas-snow i:nth-child(38){left:6%;animation-duration:13s;animation-delay:-11s}
+.xmas-snow i:nth-child(39){left:43%;animation-duration:16s;animation-delay:-3s}
+.xmas-snow i:nth-child(40){left:80%;animation-duration:9s;animation-delay:-10s}

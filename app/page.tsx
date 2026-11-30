@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Gift, Holly, Lights, Ornaments, Snow, Tree } from "./natal-decor";
 
 type PortfolioCategory = "Todos" | "Marcas" | "Profissionais" | "Histórias" | "Eventos";
 
@@ -332,7 +333,8 @@ export default function Home() {
   };
 
   return (
-    <main>
+    <main className="xmas">
+      <Snow />
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Jotaka — início">
           <span className="brand-mark">JK</span>
@@ -370,6 +372,8 @@ export default function Home() {
       <section className="hero" id="inicio">
         <div className="hero-glow hero-glow-one" />
         <div className="hero-glow hero-glow-two" />
+        <Lights />
+        <Ornaments />
 
         <div className="hero-copy">
           <p className="eyebrow light">
@@ -455,6 +459,35 @@ export default function Home() {
           <span>CASAMENTOS & HISTÓRIAS</span><i />
           <span>EVENTOS & COBERTURAS</span><i />
           <span>IMAGEM PROFISSIONAL</span>
+        </div>
+      </section>
+
+      <section className="natal" id="natal">
+        <div className="natal-scene natal-scene-left" aria-hidden="true">
+          <Tree />
+        </div>
+        <div className="natal-scene natal-scene-right" aria-hidden="true">
+          <Gift />
+          <Gift color="#1f6b4a" ribbon="#c8202f" />
+          <Gift color="#e3b65a" ribbon="#c8202f" />
+        </div>
+        <div className="natal-card">
+          <Holly className="natal-holly-a" />
+          <Holly className="natal-holly-b" />
+          <p className="natal-eyebrow">✦ Natal Jotaka ✦</p>
+          <h2>Um fim de ano para <em>guardar.</em></h2>
+          <p className="natal-text">
+            Ensaios de família, retratos e conteúdo para a sua marca com
+            condições especiais de Natal. Vagas limitadas até dezembro.
+          </p>
+          <a
+            className="natal-cta"
+            href="https://wa.me/556298589463?text=Ol%C3%A1%21%20Vi%20as%20condi%C3%A7%C3%B5es%20especiais%20de%20Natal%20no%20site%20da%20Jotaka%20e%20quero%20saber%20mais."
+            target="_blank"
+            rel="noreferrer"
+          >
+            Quero as condições de Natal
+          </a>
         </div>
       </section>
 
@@ -840,6 +873,7 @@ export default function Home() {
       </section>
 
       <section className="contact" id="contato">
+        <Holly className="contact-holly" />
         <div className="contact-orbit" />
         <p className="eyebrow light"><span className="eyebrow-dot" />Seu próximo projeto</p>
         <h2>

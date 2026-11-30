@@ -2631,6 +2631,7 @@ footer {
 .xmas .site-header { background: rgba(18, 61, 44, 0.9); }
 .xmas .button-primary { color: white; }
 .xmas .manifesto { background: #8f1824; color: #fdf7ee; }
+.xmas .manifesto h2 { color: #fdf7ee; }
 .xmas .manifesto em { color: #f1d27a; }
 .xmas .hero { background: radial-gradient(circle at 80% 10%, #1f5a40, transparent 45%), var(--navy); }
 

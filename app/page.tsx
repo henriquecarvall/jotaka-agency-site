@@ -924,6 +924,24 @@ export default function Home() {
           <span>Goiânia · Goiás</span>
           <span>@jotakaagency</span>
         </div>
+        <div className="apice-credit">
+          <div className="apice-credit-brand">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/apice-symbol-white.svg" alt="" width={34} height={34} />
+            <p>
+              Site com tecnologia <strong>Apice</strong>
+              <span>Curtiu? A gente faz um desses pra você também.</span>
+            </p>
+          </div>
+          <a
+            className="apice-credit-cta"
+            href="https://wa.me/5562997008813?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Jotaka%20e%20quero%20um%20site%20assim%20pra%20mim."
+            target="_blank"
+            rel="noreferrer"
+          >
+            Quero meu site <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </footer>
 
       <a

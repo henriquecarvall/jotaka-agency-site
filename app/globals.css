@@ -2849,3 +2849,62 @@ footer {
 .xmas-snow i:nth-child(38){left:6%;animation-duration:13s;animation-delay:-11s}
 .xmas-snow i:nth-child(39){left:43%;animation-duration:16s;animation-delay:-3s}
 .xmas-snow i:nth-child(40){left:80%;animation-duration:9s;animation-delay:-10s}
+
+/* Crédito Apice no rodapé */
+.apice-credit {
+  align-items: center;
+  background: rgba(255, 255, 255, .05);
+  border-radius: 18px;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  margin-top: 22px;
+  /* espaço pro botão flutuante do WhatsApp não cobrir o CTA */
+  margin-bottom: 84px;
+  padding: 14px 16px;
+}
+
+.apice-credit-brand {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.apice-credit-brand img { flex-shrink: 0; }
+
+.apice-credit-brand p {
+  color: rgba(255, 255, 255, .85);
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+}
+
+.apice-credit-brand strong { color: #3fe0e8; }
+
+.apice-credit-brand span {
+  color: rgba(255, 255, 255, .5);
+  display: block;
+  font-size: 12px;
+}
+
+.apice-credit-cta {
+  background: #3fe0e8;
+  border-radius: 999px;
+  color: #171b22;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 11px 18px;
+  text-decoration: none;
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.apice-credit-cta:hover { background: #7beef3; transform: translateY(-1px); }
+.apice-credit-cta:focus-visible { outline: 2px solid #3fe0e8; outline-offset: 3px; }
+.apice-credit-cta span { display: inline-block; transition: transform 180ms ease; }
+.apice-credit-cta:hover span { transform: translateX(3px); }
+
+@media (max-width: 560px) {
+  .apice-credit { align-items: stretch; flex-direction: column; }
+  .apice-credit-cta { text-align: center; }
+}

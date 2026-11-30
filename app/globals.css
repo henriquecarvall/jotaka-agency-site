@@ -1032,6 +1032,52 @@ h2 em {
   color: var(--navy);
 }
 
+.story-papelaria .featured-story-copy {
+  background: #0e5c5f;
+  color: white;
+}
+
+.story-campanha .featured-story-copy {
+  background: var(--navy-soft);
+  color: white;
+}
+
+.story-prewedding .featured-story-copy {
+  background: #e9dcc4;
+  color: var(--navy);
+}
+
+.story-badge {
+  background: var(--orange-bright);
+  border-radius: 999px;
+  color: white;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  justify-self: start;
+  letter-spacing: .12em;
+  margin-bottom: 18px;
+  padding: 7px 12px;
+  text-transform: uppercase;
+}
+
+.story-link {
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  justify-self: start;
+  letter-spacing: .12em;
+  margin-top: 20px;
+  padding-bottom: 3px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.story-link:hover {
+  opacity: .7;
+}
+
 .featured-story-copy > span {
   font-size: 9px;
   letter-spacing: .18em;

@@ -7,10 +7,37 @@ type PortfolioCategory = "Todos" | "Marcas" | "Profissionais" | "Histórias" | "
 const portfolioItems = [
   {
     category: "Marcas",
+    title: "Papelaria Tributária",
+    subtitle: "Bastidores do comercial para TV · dezembro",
+    className: "case-beauty",
+    number: "01",
+    href: "https://www.instagram.com/p/DfnzQWeEWEI/",
+    kind: "Fotos",
+  },
+  {
+    category: "Eventos",
+    title: "Campanha Talles Barreto",
+    subtitle: "Cobertura aérea pelas cidades de Goiás",
+    className: "case-mission",
+    number: "02",
+    href: "https://www.instagram.com/p/DemZWkykYaa/",
+    kind: "Fotos",
+  },
+  {
+    category: "Histórias",
+    title: "Gabriel & Hadassa",
+    subtitle: "Pré-wedding entre campo, pinheiros e cachoeira",
+    className: "case-garden",
+    number: "03",
+    href: "https://www.instagram.com/p/DgLZhfqmAlh/",
+    kind: "Fotos",
+  },
+  {
+    category: "Marcas",
     title: "Conheça a Jotaka",
     subtitle: "Apresentação da agência",
     className: "case-mission",
-    number: "01",
+    number: "04",
     href: "https://www.instagram.com/p/DDQLT8RRWrl/",
     kind: "Fotos",
   },
@@ -19,7 +46,7 @@ const portfolioItems = [
     title: "Quem somos",
     subtitle: "Equipe, essência e serviços",
     className: "case-editorial",
-    number: "02",
+    number: "05",
     href: "https://www.instagram.com/p/DDQLP6KR0AW/",
     kind: "Fotos",
   },
@@ -28,7 +55,7 @@ const portfolioItems = [
     title: "Sua marca em movimento",
     subtitle: "Conteúdo e presença digital",
     className: "case-beauty",
-    number: "03",
+    number: "06",
     href: "https://www.instagram.com/p/DDQKtrhRiBi/",
     kind: "Fotos",
   },
@@ -37,7 +64,7 @@ const portfolioItems = [
     title: "C&L",
     subtitle: "Casamento civil + chá",
     className: "case-sunset",
-    number: "04",
+    number: "07",
     href: "https://www.instagram.com/p/DaDXYC2EfOM/",
     kind: "Fotos",
   },
@@ -46,7 +73,7 @@ const portfolioItems = [
     title: "G&I",
     subtitle: "Casamento civil documental",
     className: "case-sunset",
-    number: "05",
+    number: "08",
     href: "https://www.instagram.com/p/DZLGLU9kU_x/",
     kind: "Fotos",
   },
@@ -55,7 +82,7 @@ const portfolioItems = [
     title: "Instituto Venere",
     subtitle: "Imagem e reposicionamento",
     className: "case-editorial",
-    number: "06",
+    number: "09",
     href: "https://www.instagram.com/p/Dage-OyEUae/",
     kind: "Fotos",
   },
@@ -64,7 +91,7 @@ const portfolioItems = [
     title: "Ewerton & Ana Julia",
     subtitle: "Uma história contada em imagens",
     className: "case-garden",
-    number: "07",
+    number: "10",
     href: "https://www.instagram.com/p/DaP72chkW0-/",
     kind: "Fotos",
   },
@@ -73,7 +100,7 @@ const portfolioItems = [
     title: "Save the Date",
     subtitle: "Produção mobile para casais",
     className: "case-garden",
-    number: "08",
+    number: "11",
     href: "https://www.instagram.com/reel/DaQQNxGR1-g/",
     kind: "Reel",
   },
@@ -82,7 +109,7 @@ const portfolioItems = [
     title: "Marcas de beleza",
     subtitle: "Bastidores para redes sociais",
     className: "case-beauty",
-    number: "09",
+    number: "12",
     href: "https://www.instagram.com/reel/DExQDLHxciE/",
     kind: "Reel",
   },
@@ -91,13 +118,51 @@ const portfolioItems = [
     title: "Agência completa",
     subtitle: "Estratégia, criação e audiovisual",
     className: "case-mission",
-    number: "10",
+    number: "13",
     href: "https://www.instagram.com/reel/DZPtF_2xMzW/",
     kind: "Reel",
   },
 ];
 
-const featuredStories = [
+const featuredStories: {
+  eyebrow: string;
+  title: string;
+  description: string;
+  className: string;
+  images: string[];
+  badge?: string;
+  href?: string;
+}[] = [
+  {
+    eyebrow: "Campanha de marca",
+    title: "Papelaria Tributária",
+    description:
+      "Bastidores da gravação do comercial que estreia na TV em dezembro, para um dos grandes clientes da Jotaka.",
+    className: "story-papelaria",
+    badge: "Na TV em dezembro",
+    href: "https://www.instagram.com/p/DfnzQWeEWEI/",
+    images: Array.from({ length: 5 }, (_, index) => `/jotaka-gallery/papelaria-${index + 1}.jpg`),
+  },
+  {
+    eyebrow: "Marketing político",
+    title: "Pelos céus de Goiás",
+    description:
+      "Cobertura da campanha do deputado eleito Talles Barreto: de helicóptero, avião e drone, cidade por cidade.",
+    className: "story-campanha",
+    badge: "Cobertura aérea",
+    href: "https://www.instagram.com/p/DemZWkykYaa/",
+    images: Array.from({ length: 8 }, (_, index) => `/jotaka-gallery/campanha-${index + 1}.jpg`),
+  },
+  {
+    eyebrow: "Pré-wedding",
+    title: "Gabriel & Hadassa",
+    description:
+      "Um campo, uma floresta de pinheiros e uma cachoeira de presente. Amor registrado em todo lugar.",
+    className: "story-prewedding",
+    badge: "Ensaio novo",
+    href: "https://www.instagram.com/p/DgLZhfqmAlh/",
+    images: Array.from({ length: 10 }, (_, index) => `/jotaka-gallery/prewedding-${index + 1}.jpg`),
+  },
   {
     eyebrow: "Ensaio profissional",
     title: "Entre a força e a delicadeza",
@@ -506,9 +571,15 @@ export default function Home() {
             <article className={`featured-story ${story.className}`} key={story.title}>
               <div className="featured-story-copy">
                 <span>{String(storyIndex + 1).padStart(2, "0")}</span>
+                {story.badge && <em className="story-badge">{story.badge}</em>}
                 <p>{story.eyebrow}</p>
                 <h3>{story.title}</h3>
                 <small>{story.description}</small>
+                {story.href && (
+                  <a className="story-link" href={story.href} target="_blank" rel="noreferrer">
+                    Ver no Instagram ↗
+                  </a>
+                )}
               </div>
               <div className="featured-story-rail" aria-label={`Galeria: ${story.title}`}>
                 {story.images.map((image, imageIndex) => (
@@ -594,7 +665,7 @@ export default function Home() {
         </div>
 
         <p className="portfolio-note">
-          10 publicações do perfil oficial da Jotaka.
+          13 publicações do perfil oficial da Jotaka.
           Toque em um trabalho para abrir o conteúdo original.
         </p>
       </section>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Símbolo Apice principal</title>
+  <desc id="desc">Cadeia de três montanhas: esquerda menor, centro maior e direita média.</desc>
+  <defs>
+    <mask id="growth-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <path d="M348 734 L420 632 C474 555 551 507 643 458 L631 513 C557 558 501 612 459 677 L422 734 Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g id="apice-mark" mask="url(#growth-cut)">
+    <path id="mountain-range" fill="#ffffff" d="M110 736 L258 576 Q273 560 288 576 L338 628 L493 334 Q506 309 522 334 L677 625 Q689 647 711 627 L767 570 Q781 555 795 571 L934 716 Q947 731 925 733 C744 719 648 739 528 732 C387 733 278 726 110 736 Z"/>
+    <path id="cyan-insight" fill="#3FE0E8" d="M462 500 L512 394 Q518 381 526 398 L542 430 L495 493 Z"/>
+  </g>
+</svg>
